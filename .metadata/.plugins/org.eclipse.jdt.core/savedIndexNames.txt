@@ -1,0 +1,4 @@
+INDEX VERSION 1.134+C:\Users\200032599\Downloads\blackjack_game-main\blackjack_game-main\.metadata\.plugins\org.eclipse.jdt.core
+967719751.index
+3803894794.index
+1865797976.index

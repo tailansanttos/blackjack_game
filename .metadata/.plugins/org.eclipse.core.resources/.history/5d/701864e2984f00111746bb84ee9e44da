@@ -1,0 +1,115 @@
+package servidor;
+
+import java.rmi.RemoteException;
+import java.rmi.server.UnicastRemoteObject;
+
+import comum.Baralho;
+import comum.BlackJackInteface;
+import comum.EstadoJogo;
+import comum.EstadoJogo.Fase;
+import comum.Mao;
+
+public class BlackJackServidor extends UnicastRemoteObject implements BlackJackInteface{
+	private final Baralho baralho;
+	private final Mao maoJ1, maoJ2, maoDealer;
+	
+	private String nomeJ1, nomeJ2;
+	private int saldoJ1 = 1000, saldoJ2 =1000;
+	private int apostaJ1 = 0, apostaJ2 = 0;
+	private Fase fase = Fase.AGUARDANDO;
+	private boolean j1Pronto = false, j2Pronto = false;
+	private int totalJogadores = 0;
+	private String mensagemJ1 = "", mensagemJ2 = "", mensagemGeral = "";
+	
+	public public BlackJackServidor() throws RemoteException{
+		super();
+		this.baralho = new Baralho();
+		this.maoJ1 = new Mao();
+		this.maoJ2 = new Mao();
+		this.maoDealer = new Mao();
+	}
+
+	@Override
+	public String entrar(String nome) throws RemoteException {
+		if (totalJogadores >=2) return null;
+		totalJogadores++;
+		if(totalJogadores == 1) {
+			nomeJ1 = nome;
+			System.out.println(("[Servidor] " + nome + " entrou como J1."));
+			return "J1";
+		}else {
+			nomeJ2 = nome;
+			System.out.println(("[Servidor] " + nome + " entrou como J2."));
+			inicializarFAseApostas();
+			return "J2";
+
+		}
+	}
+
+	@Override
+	public synchronized void apostar(String id, int valor) throws RemoteException {
+		if(fase != Fase.APOSTAS) return;
+		if (id.equals("J1") && j1Pronto) {
+			apostaJ1 = valor;
+			saldoJ1 -=valor;
+			j1Pronto = true;
+			mensagemJ1 = "Aposta de R$ " + valor + " registrada.";
+			System.out.println("[Servidor] J1 apostou " + valor);
+			
+			}else if(id.equals("J2") && j2Pronto) {
+				apostaJ2 = valor;
+				saldoJ2 -=valor;
+				j2Pronto = true;
+				mensagemJ2 = "Aposta de R$ " + valor + " registrada.";
+				System.out.println("[Servidor] J2 apostou " + valor);
+			}
+		
+		if(j1Pronto && j2Pronto) distribuirCartas();
+		
+		
+	}
+
+	@Override
+	public synchronized void pedirCarta(String id) throws RemoteException {
+		if(fase != Fase.JOGANDO) return;
+		
+		if (id.equals("J1") && !j1Pronto) {
+			maoJ1.adicionarCartas(baralho.comprarCarta());
+			if (maoJ1.estourou()) {
+				mensagemJ1 = "Você estourou com " + maoJ1.calcularPontos() + " pontos.";
+				j1Pronto =true;
+			}
+				else if (id.equals("J2") && !j2Pronto) {
+					maoJ2.adicionarCartas(baralho.comprarCarta());
+					if(maoJ2.estourou()) {
+						mensagemJ2 = "Você estourou com " + maoJ2.calcularPontos() + " pontos.";
+						j2Pronto = true;
+
+					}
+					
+				}
+				
+			}
+			
+		}
+	}
+
+	@Override
+	public void parar(String id) throws RemoteException {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void dobrar(String id) throws RemoteException {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public EstadoJogo getEStado(String id) throws RemoteException {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

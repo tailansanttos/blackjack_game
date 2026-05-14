@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="comum.Carta.Naipe"/>
+    <fullyQualifiedTypeName name="java.util.Collections"/>
+    <fullyQualifiedTypeName name="java.io.Serializable"/>
+    <fullyQualifiedTypeName name="java.util.ArrayList"/>
+    <fullyQualifiedTypeName name="comum.Carta.Valor"/>
+    <fullyQualifiedTypeName name="java.lang.StringBuilder"/>
+    <fullyQualifiedTypeName name="comum.Carta"/>
+    <fullyQualifiedTypeName name="java.util.List"/>
+    <fullyQualifiedTypeName name="comum.EstadoJogo.Resultado"/>
+    <fullyQualifiedTypeName name="java.rmi.Remote"/>
+    <fullyQualifiedTypeName name="comum.EstadoJogo"/>
+    <fullyQualifiedTypeName name="comum.BlackJackInteface"/>
+    <fullyQualifiedTypeName name="java.lang.classfile.instruction.ExceptionCatch"/>
+    <fullyQualifiedTypeName name="java.rmi.server.UnicastRemoteObject"/>
+    <fullyQualifiedTypeName name="java.rmi.RemoteException"/>
+    <fullyQualifiedTypeName name="comum.Baralho"/>
+    <fullyQualifiedTypeName name="comum.Mao"/>
+    <fullyQualifiedTypeName name="comum.EstadoJogo.Fase"/>
+    <fullyQualifiedTypeName name="javax.swing.plaf.synth.SynthCheckBoxMenuItemUI"/>
+</qualifiedTypeNameHistroy>
